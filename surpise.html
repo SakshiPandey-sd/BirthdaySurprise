@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Srishti 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SLIDE 1: BIRTHDAY GREETING -->
+    <div class="birthday-scene" id="birthdayScene">
+
+        <div class="floating-hearts">
+            💗　💕　💗　♡　💕
+        </div>
+
+        <h1 class="birthday-title">
+            Happy Birthday,<br>
+            Srishti!
+        </h1>
+
+        <p class="birthday-subtitle">
+            Today is your special day 🎀
+        </p>
+
+        <div class="birthday-art">
+            <img
+                src="birthday-illustration.jpg..png"
+                alt="Cute birthday teddy bear and panda"
+            >
+        </div>
+
+        <div class="birthday-question" id="birthdayQuestion">
+
+            <h3>Are you excited for what's next? 💗</h3>
+
+            <div class="answer-buttons">
+                <button onclick="sayYes()">Yes 💕</button>
+                <button onclick="sayNo()">No 🙈</button>
+            </div>
+
+            <p id="answerMessage"></p>
+
+        </div>
+
+        <p class="bottom-message">
+            Sending you lots of love! 💗
+        </p>
+
+    </div>
+
+
+    <!-- SLIDE 2: BALLOON GAME -->
+    <div id="balloonGame" class="balloon-game" hidden>
+
+        <h2>Pop all 4 balloons 🎈</h2>
+
+        <p id="balloonCount">
+            4 balloons remaining!
+        </p>
+
+        <div class="balloon-container">
+
+            <div class="balloon-item">
+                <button class="balloon pink"
+                    onclick="popBalloon(this, 'YOU')">
+                    🎈
+                </button>
+                <span class="balloon-word">YOU</span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon purple"
+                    onclick="popBalloon(this, 'ARE')">
+                    🎈
+                </button>
+                <span class="balloon-word">ARE</span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon green"
+                    onclick="popBalloon(this, 'SO')">
+                    🎈
+                </button>
+                <span class="balloon-word">SO</span>
+            </div>
+
+            <div class="balloon-item">
+                <button class="balloon blue"
+                    onclick="popBalloon(this, 'SPECIAL')">
+                    🎈
+                </button>
+                <span class="balloon-word">SPECIAL</span>
+            </div>
+
+        </div>
+
+        <p id="balloonMessage"></p>
+
+    </div>
+    
+
+
+    <!-- SLIDE 3: FINAL SURPRISE -->
+    <div id="finalSlide" class="final-slide" hidden>
+
+        <div class="floating-hearts">
+            💗　💕　💗　💕　💗
+        </div>
+
+        <h1>You popped all 4 balloons! 🎉</h1>
+
+        <h2 class="special-message">
+            YOU ARE SO SPECIAL! 💗
+        </h2>
+
+        <p>
+            Always keep smiling, Srishti! 🎀
+        </p>
+
+        <p>
+            Sending you endless love and happiness! 💕
+        </p>
+
+    </div>
+
+
+    <script>
+
+        let balloonsRemaining = 4;
+
+        // Slide 1 animations
+        window.addEventListener("load", function() {
+
+            setTimeout(function() {
+                document.querySelector(".birthday-art")
+                    .classList.add("show-art");
+            }, 3000);
+
+            setTimeout(function() {
+                document.getElementById("birthdayQuestion")
+                    .classList.add("show-question");
+            }, 4500);
+
+        });
+
+
+        // Move to balloon slide
+        function sayYes() {
+
+            document.getElementById("birthdayScene").hidden = true;
+
+            document.getElementById("balloonGame").hidden = false;
+
+        }
+
+
+        // No button message
+        function sayNo() {
+
+            document.getElementById("answerMessage").innerHTML =
+                "Oops! You can't escape the surprises! 😂💕";
+
+        }
+
+
+        // Pop each balloon
+        function popBalloon(balloon, word) {
+
+            if (balloon.disabled) {
+                return;
+            }
+
+            balloon.disabled = true;
+
+            balloon.classList.add("popped");
+
+            balloon.nextElementSibling.classList.add("show-word");
+
+            balloonsRemaining--;
+
+            document.getElementById("balloonCount").innerHTML =
+                balloonsRemaining + " balloons remaining!";
+
+            if (balloonsRemaining === 0) {
+
+                document.getElementById("balloonMessage").innerHTML =
+                    "YAYYY! You popped all the balloons! 💗🎉";
+
+                // Show final slide after a short delay
+                setTimeout(function() {
+
+                    document.getElementById("balloonGame").hidden = true;
+
+                    document.getElementById("specialSlide").hidden = false;
+
+                }, 1500);
+
+            }
+
+        }
+
+    </script>
+
+<!-- SLIDE 3: YOU ARE SO SPECIAL -->
+<div id="specialSlide" class="surprise-slide">
+
+    <div class="heart-animation">💗 ♡ 💕 ♡ 💗</div>
+
+    <h1>YOU ARE SO SPECIAL!</h1>
+
+    <p>You deserve all the happiness in the world!</p>
+
+    <button onclick="showCandleSlide()">
+        Next Surprise 🎂
+    </button>
+
+</div>
+
+
+<!-- SLIDE 4: BLOW THE CANDLE -->
+ <div id="candleSlide" class="surprise-slide" hidden>
+
+    <h2>Blow the candle</h2>
+
+    <p>Make a birthday wish, Srishti! 💗</p>
+
+    <!-- Birthday Cake -->
+    <div class="cake-container">
+
+        <div id="candleFlame" class="candle-flame"></div>
+
+        <div class="candle-stick"></div>
+
+        <div class="cake-icing"></div>
+
+        <div class="cake-body"></div>
+
+        <div class="cake-plate"></div>
+
+    </div>
+
+    <p id="micMessage">
+        🎤 Blow into the microphone
+    </p>
+
+    <button id="micButton" onclick="startMicrophone()">
+        Start Microphone 🎤
+    </button>
+
+    <p id="micStatus">
+        Allow microphone permission to continue.
+    </p>
+
+    <!-- Dark wish screen -->
+    <div id="wishScreen">
+
+        <h1>Close your eyes</h1>
+
+        <h1>& Make a Wish ✨</h1>
+
+        <p>May all your dreams come true, Srishti! 💗</p>
+
+        <button onclick="finishWish()">
+            Continue 💕
+        </button>
+
+    </div>
+
+    
+</div>
+<script src="script.js"></script>
+<!-- SLIDE 5: ROSE BOUQUET -->
+<div id="bouquetSlide" class="surprise-slide" hidden>
+
+    <h2>Your Rose Bouquet 🌹</h2>
+
+    <div class="bouquet-container">
+
+        <div class="bouquet-message message1">
+            Forever yours 🤍
+        </div>
+
+        <div class="bouquet-message message2">
+            You make my world beautiful
+        </div>
+
+        <div class="bouquet-message message3">
+            You are my sunshine ☀️
+        </div>
+
+        <div class="bouquet-message message4">
+            Happy Birthday Srishti! 💖
+        </div>
+
+        <div class="rose-bouquet">💐</div>
+
+        <div class="bouquet-message message5">
+            I'm lucky to have you
+        </div>
+
+        <div class="bouquet-message message6">
+            My favorite person 💕
+        </div>
+<img src="rose-bouquet.jpg.jpeg" class="rose-bouquet" alt="Red rose bouquet">
+
+    </div>
+
+</div>
+
+<!-- SLIDE 7: OPEN THE ENVELOPE -->
+<div id="letterSlide" class="surprise-slide" hidden>
+
+    <h2>A Message From My Heart ❤️</h2>
+
+    <p class="tap-text">Tap the envelope</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-back"></div>
+        <div class="envelope-paper"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-heart">♥</div>
+    </div>
+
+</div>
+
+<!-- SLIDE 8: FRIENDSHIP LETTER -->
+<div id="letterMessageSlide" class="surprise-slide" hidden>
+
+    <div class="letter-paper">
+        <div class="letter-heart">♥</div>
+
+        <h2>Dear Srishti,</h2>
+
+        <p id="typedLetter"></p>
+
+        <div class="letter-footer">With lots of love ❤️</div>
+    </div>
+
+</div>
+<!-- SLIDE 9: ONE LAST THING -->
+<div id="giftSlide" class="surprise-slide" hidden>
+    <h2>One Last Thing...</h2>
+    <p>Tap the gift</p>
+
+    <div class="gift-box" onclick="tapGift()">
+        🎁
+        <span id="giftCount">0</span>
+    </div>
+</div>
+
+<!-- FINAL PHOTO SLIDE -->
+<div id="photoSlide" class="surprise-slide" hidden>
+    <h2>Our Beautiful Memories ❤️</h2>
+
+    <div class="photo-gallery">
+    <div class="polaroid photo-one">
+        <img src="photo1.jpg.jpeg" alt="Our memory">
+    </div>
+
+    <div class="polaroid photo-two">
+        <img src="photo2.jpg.jpeg" alt="Our memory">
+    </div>
+
+    <div class="polaroid photo-three">
+        <img src="photo3.jpg.jpeg" alt="Our memory">
+    </div>
+
+    <div class="polaroid photo-four">
+        <img src="photo4.jpg.jpeg" alt="Our memory">
+    </div>
+</div>
+    </div>
+</div>
+
+</body>
+</html>
+
